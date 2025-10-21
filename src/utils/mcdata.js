@@ -190,6 +190,44 @@ export function getAllBlockIds(ignore) {
     return blockIds;
 }
 
+// Custom biome registry for modded biomes
+let customBiomes = {};
+
+export function registerCustomBiomes(map) {
+    /**
+     * Register custom (modded) biome names by numeric ID.
+     * @param {Object<number, {id: number, name: string}>} map - A map of biome ID to biome object.
+     * @example
+     * registerCustomBiomes({ 200: { id: 200, name: 'custom_biome' } });
+     */
+    customBiomes = { ...customBiomes, ...map };
+}
+
+export function getBiomeById(id) {
+    /**
+     * Get a biome by ID, preferring vanilla biomes, then custom biomes.
+     * @param {number} id - The biome ID.
+     * @returns {Object|null} - The biome object or null if not found.
+     */
+    if (mcdata && mcdata.biomes && mcdata.biomes[id]) {
+        return mcdata.biomes[id];
+    }
+    if (customBiomes[id]) {
+        return customBiomes[id];
+    }
+    return null;
+}
+
+export function getBiomeNameById(id) {
+    /**
+     * Get the name of a biome by ID.
+     * @param {number} id - The biome ID.
+     * @returns {string|null} - The biome name or null if not found.
+     */
+    const biome = getBiomeById(id);
+    return biome ? biome.name : null;
+}
+
 export function getAllBiomes() {
     return mcdata.biomes;
 }
