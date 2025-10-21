@@ -438,5 +438,6 @@ export function getBiomeName(bot) {
      * let biome = world.getBiomeName(bot);
      **/
     const biomeId = bot.world.getBiome(bot.entity.position);
-    return mc.getAllBiomes()[biomeId].name;
+    const biomeName = mc.getBiomeNameById(biomeId);
+    return biomeName || `unknown_biome(${biomeId})`;
 }
